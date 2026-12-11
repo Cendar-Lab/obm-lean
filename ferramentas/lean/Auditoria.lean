@@ -9,6 +9,9 @@ Verifica diretamente no ambiente compilado pelo kernel do Lean 4:
 2. Nenhuma constante (inclusive as geradas) depende de `sorryAx` ou de axiomas fora de
    `propext`, `Quot.sound` e `Classical.choice`.
 3. Pelo menos 10 teoremas formais presentes na biblioteca.
+
+Alcance: só os módulos importados por `ObmLean.lean`. Arquivo de `ObmLean/` fora desses imports passa
+apenas pela checagem textual do `scripts/ci.sh`.
 -/
 
 open Lean Elab Command

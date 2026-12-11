@@ -12,6 +12,10 @@ import Mathlib.Tactic
   - `(a)` Mostre que o número de partidas que terminaram com um vencedor é um
     múltiplo de `2026`.
   - `(b)` Determine os valores mínimo e máximo de `P` (cotas `2025 ≤ P ≤ 3037`).
+- **Estado:** parcial. O item `(a)` está completo. Do item `(b)` estão provadas só
+  as cotas `2025 ≤ P ≤ 3037` (`obm2026_n1_p3b_cotas`). Falta construir torneios
+  que atingem `P = 2025` e `P = 3037`, sem o que o mínimo e o máximo não estão
+  determinados: https://github.com/Cendar-Lab/obm-lean/issues/2
 - **Autoria:** formalizado com assistência de IA (Cendar Lab), verificado pelo
   kernel Lean 4.36.0.
 
@@ -46,6 +50,8 @@ theorem obm2026_n1_p3a (v e P : ℕ)
     (hpontos : 3 * v + 2 * e = 2026 * P) : 2026 ∣ v :=
   obm2026_n1_p3_geral 2026 v e P hjogos hpontos
 
+/-- Cotas do item `(b)`: `2025 ≤ P ≤ 3037`. Não prova que os extremos são atingidos
+(issue #2), então ainda não determina o mínimo e o máximo de `P`. -/
 theorem obm2026_n1_p3b_cotas (v e P : ℕ)
     (hjogos : 2 * (v + e) = 2026 * 2025)
     (hpontos : 3 * v + 2 * e = 2026 * P) : 2025 ≤ P ∧ P ≤ 3037 := by

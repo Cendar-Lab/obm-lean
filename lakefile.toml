@@ -1,0 +1,17 @@
+name = "obm_lean"
+version = "0.1.0"
+keywords = ["math", "lean4", "obm", "brazil"]
+defaultTargets = ["ObmLean"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "ObmLean"

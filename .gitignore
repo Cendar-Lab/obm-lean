@@ -1,0 +1,5 @@
+.lake/
+tmp/
+*.olean
+.DS_Store
+Thumbs.db

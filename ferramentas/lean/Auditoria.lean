@@ -6,9 +6,12 @@ import ObmLean
 
 Verifica diretamente no ambiente compilado pelo kernel do Lean 4:
 1. Nenhuma declaracao `axiom` definida dentro de `ObmLean.*`.
-2. Nenhum teorema ou definicao depende de `sorryAx` ou de axiomas fora de
+2. Nenhuma constante (inclusive as geradas) depende de `sorryAx` ou de axiomas fora de
    `propext`, `Quot.sound` e `Classical.choice`.
 3. Pelo menos 10 teoremas formais presentes na biblioteca.
+
+Alcance: só os módulos importados por `ObmLean.lean`. Arquivo de `ObmLean/` fora desses imports passa
+apenas pela checagem textual do `scripts/ci.sh`.
 -/
 
 open Lean Elab Command
@@ -63,31 +66,32 @@ open ObmLeanAuditoria in
   let mut violacoes : Array String := #[]
 
   for (n, ci) in env.constants.toList do
-    unless doProjeto env n && !gerada env n do continue
-    if ci.isCtor then continue
+    unless doProjeto env n do continue
     let modName := match env.getModuleIdxFor? n with
       | some i => env.header.moduleNames[i.toNat]!
       | none => `desconhecido
-    modulos := modulos.insert modName
     let u := (privateToUserName? n).getD n
 
-    match ci with
-    | .axiomInfo _ =>
+    -- Auditoria: vale para toda constante do projeto, sem filtro por nome.
+    if let .axiomInfo _ := ci then
       violacoes := violacoes.push s!"axiom declarado no projeto: {u} ({modName})"
+    else
+      let axs ← liftCoreM <| collectAxioms n
+      let ruins := axs.filter fun a => !axiomasPermitidos.contains a
+      unless ruins.isEmpty do
+        violacoes := violacoes.push s!"{u} ({modName}) usa axiomas nao permitidos: {ruins.toList}"
+
+    -- Contagem do relatorio: ignora construtores e constantes geradas.
+    if gerada env n || ci.isCtor then continue
+    modulos := modulos.insert modName
+
+    match ci with
     | .thmInfo _ =>
       totalTeoremas := totalTeoremas + 1
       let cat := categoriaModulo modName
       porCategoria := porCategoria.insert cat ((porCategoria.getD cat 0) + 1)
-      let axs ← liftCoreM <| collectAxioms n
-      let ruins := axs.filter fun a => !axiomasPermitidos.contains a
-      unless ruins.isEmpty do
-        violacoes := violacoes.push s!"{u} ({modName}) usa axiomas nao permitidos: {ruins.toList}"
     | .defnInfo _ =>
       totalDefinicoes := totalDefinicoes + 1
-      let axs ← liftCoreM <| collectAxioms n
-      let ruins := axs.filter fun a => !axiomasPermitidos.contains a
-      unless ruins.isEmpty do
-        violacoes := violacoes.push s!"{u} ({modName}) usa axiomas nao permitidos: {ruins.toList}"
     | _ => pure ()
 
   logInfo s!"Modulos verificados: {modulos.size} | Teoremas: {totalTeoremas} | Definicoes: {totalDefinicoes}"

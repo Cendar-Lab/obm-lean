@@ -34,7 +34,7 @@ VIOLACOES=$(find ObmLean -type f -name '*.lean' | sort | xargs awk '
       }
       i++
     }
-    if (out ~ /(^|[^[:alnum:]_])(sorry|admit)([^[:alnum:]_]|$)/ || out ~ /^[[:space:]]*axiom([^[:alnum:]_]|$)/) {
+    if (out ~ /(^|[^[:alnum:]_])(sorry|admit)([^[:alnum:]_]|$)/ || out ~ /^[[:space:]]*((@\[.*\]|(private|protected|noncomputable|unsafe)[[:space:]])[[:space:]]*)*axiom([^[:alnum:]_]|$)/) {
       printf "%s:%d: %s\n", FILENAME, FNR, $0
       bad = 1
     }

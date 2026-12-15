@@ -1,5 +1,7 @@
 # OBM-Lean
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25238889.svg)](https://doi.org/10.5281/zenodo.25238889)
+
 Acervo aberto de problemas de olimpíadas brasileiras de matemática e vestibulares militares (OBM, Competição Elon Lages Lima e ITA) formalizados e verificados em **Lean 4 + Mathlib**.
 
 Todo teorema do repositório passa pelo kernel `Lean 4.36.0` com `0 sorry`, `0 admit` e apenas os axiomas padrão (`propext`, `Quot.sound`, `Classical.choice`).
@@ -44,3 +46,6 @@ Os 10 problemas iniciais foram formalizados com assistência de IA (Cendar Lab) 
 ## Licença
 
 Código e provas sob licença [MIT](LICENSE). Os enunciados pertencem às respectivas provas oficiais citadas em cada arquivo.
+## Como citar
+
+Use os metadados em [CITATION.cff](CITATION.cff) ou o DOI conceitual permanente no Zenodo (`10.5281/zenodo.25238889`, que aponta sempre para a versão mais recente; release `v0.1.0`: `10.5281/zenodo.25238890`).

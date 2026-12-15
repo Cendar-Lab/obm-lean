@@ -13,5 +13,5 @@ Estas regras valem para qualquer pessoa ou agente que editar este repositório.
 ## Infraestrutura e CI
 
 - Não criar workflows em `.github/workflows/`. A verificação oficial roda via `bash scripts/ci.sh`.
-- Na KVM 4, reutilizar sempre o toolchain de `/srv/matematica/.elan` (somente leitura) e nunca rodar `lake update` nem modificar `/srv/matematica/`.
+- Reutilizar o toolchain configurado via `scripts/env-kvm4.sh` (somente leitura no servidor de build), sem rodar `lake update`.
 - Só fazer push ou abrir PR após `bash scripts/ci.sh` terminar verde (`CI VERDE`).

@@ -6,7 +6,7 @@ Acervo aberto de problemas de olimpíadas brasileiras de matemática e vestibula
 
 Todo teorema do repositório passa pelo kernel `Lean 4.36.0` com `0 sorry`, `0 admit` e apenas os axiomas padrão (`propext`, `Quot.sound`, `Classical.choice`).
 
-## Problemas verificados (10)
+## Problemas verificados (14)
 
 | Prova | Questão | Tema | Arquivo | Fonte oficial |
 |---|---|---|---|---|
@@ -16,10 +16,14 @@ Todo teorema do repositório passa pelo kernel `Lean 4.36.0` com `0 sorry`, `0 a
 | 47ª OBM 2025 N3 | Problema 1 | Mínimo de sequências monótonas (`2025^4050`) | [OBM2025N3P1.lean](ObmLean/OBM/OBM2025N3P1.lean) | [PDF OBM](https://www.obm.org.br/content/uploads/2025/10/provas_obm_2025_nivel_3.pdf) |
 | 48ª OBM 2026 NU | Problema 1 | Equação funcional linear via limite | [OBMU2026P1.lean](ObmLean/OBMU/OBMU2026P1.lean) | [PDF OBM](https://www.obm.org.br/content/uploads/2026/10/prova_2026_nivel_universitario.pdf) |
 | 47ª OBM 2025 NU | Problema 4 | Invertibilidade e comutatividade `AB = P(A)` | [OBMU2025P4.lean](ObmLean/OBMU/OBMU2025P4.lean) | [PDF OBM](https://www.obm.org.br/content/uploads/2025/10/provas_obm_2025_nivel_u.pdf) |
+| 41ª OBM 2019 NU F1 | Questão 16 | Grupo com `b⁴ = 1` e `bab⁻¹ = a³` implica `a⁸⁰ = 1` | [OBMU2019F1Q16.lean](ObmLean/OBMU/OBMU2019F1Q16.lean) | [PDF OBM](https://www.obm.org.br/content/uploads/2019/09/prova_OBM_U_fase_1_2019.pdf) |
+| 41ª OBM 2019 NU F1 | Questão 25 | Recorrência de desarranjos e resto `a₂₀₁₉ mod 2019` | [OBMU2019F1Q25.lean](ObmLean/OBMU/OBMU2019F1Q25.lean) | [PDF OBM](https://www.obm.org.br/content/uploads/2019/09/prova_OBM_U_fase_1_2019.pdf) |
 | VII Elon Lages Lima 2026 | Questão 3 | Recorrência de soma parcial `f(2026)` | [Elon2026Q3.lean](ObmLean/Elon/Elon2026Q3.lean) | [PDF OBM](https://www.obm.org.br/content/uploads/2026/06/7_Competicao_Elon_Lages_Lima_2026_Gabarito.pdf) |
 | VII Elon Lages Lima 2026 | Questão 8 | Soma das entradas de `A^2026` | [Elon2026Q8.lean](ObmLean/Elon/Elon2026Q8.lean) | [PDF OBM](https://www.obm.org.br/content/uploads/2026/06/7_Competicao_Elon_Lages_Lima_2026_Gabarito.pdf) |
 | ITA 2025 2ª Fase | Questão 1 | Resto de `x^57 + a x^14 + b x^7 + 1` | [ITA2025F2Q1.lean](ObmLean/ITA/ITA2025F2Q1.lean) | [PDF ITA](https://vestibular.ita.br/provas/matematica_2025_2f.pdf) |
+| ITA 2024 2ª Fase | Questão 3 | Inequação logarítmica modular `(-4, -1/4) ∪ (1/4, 4)` | [ITA2024F2Q3.lean](ObmLean/ITA/ITA2024F2Q3.lean) | [PDF ITA](https://vestibular.ita.br/provas/matematica_2024_2f.pdf) |
 | ITA 2024 2ª Fase | Questão 4 | Matriz `2×2` definida positiva | [ITA2024F2Q4.lean](ObmLean/ITA/ITA2024F2Q4.lean) | [PDF ITA](https://vestibular.ita.br/provas/matematica_2024_2f.pdf) |
+| ITA 2024 2ª Fase | Questão 5 | Raízes complexas de quártica simétrica em `z = 1` | [ITA2024F2Q5.lean](ObmLean/ITA/ITA2024F2Q5.lean) | [PDF ITA](https://vestibular.ita.br/provas/matematica_2024_2f.pdf) |
 
 ## Como rodar
 

@@ -6,11 +6,11 @@ Acervo aberto de problemas de olimpíadas brasileiras de matemática e vestibula
 
 Todo teorema do repositório passa pelo kernel `Lean 4.36.0` com `0 sorry`, `0 admit` e apenas os axiomas padrão (`propext`, `Quot.sound`, `Classical.choice`).
 
-## Problemas verificados (10, um deles parcial)
+## Problemas verificados (10)
 
 | Prova | Questão | Tema | Arquivo | Fonte oficial |
 |---|---|---|---|---|
-| 48ª OBM 2026 N1 | Problema 3 | Divisibilidade e cotas no torneio. **Parcial:** no item (b), só as cotas; faltam os torneios que atingem `2025` e `3037` ([issue #2](https://github.com/Cendar-Lab/obm-lean/issues/2)) | [OBM2026N1P3.lean](ObmLean/OBM/OBM2026N1P3.lean) | [PDF OBM](https://www.obm.org.br/content/uploads/2026/10/prova-2026-nivel_1.pdf) |
+| 48ª OBM 2026 N1 | Problema 3 | Divisibilidade (`2026 ∣ v`), cotas e construções dos extremos (`2025` e `3037`) | [OBM2026N1P3.lean](ObmLean/OBM/OBM2026N1P3.lean) | [PDF OBM](https://www.obm.org.br/content/uploads/2026/10/prova-2026-nivel_1.pdf) |
 | 48ª OBM 2026 N2 | Problema 4 | Primos no círculo (mod 4) | [OBM2026N2P4.lean](ObmLean/OBM/OBM2026N2P4.lean) | [PDF OBM](https://www.obm.org.br/content/uploads/2026/10/Prova_2026_Nivel_2.pdf) |
 | 48ª OBM 2026 N2 | Problema 5 | Desigualdade com radicais | [OBM2026N2P5.lean](ObmLean/OBM/OBM2026N2P5.lean) | [PDF OBM](https://www.obm.org.br/content/uploads/2026/10/Prova_2026_Nivel_2.pdf) |
 | 47ª OBM 2025 N3 | Problema 1 | Mínimo de sequências monótonas (`2025^4050`) | [OBM2025N3P1.lean](ObmLean/OBM/OBM2025N3P1.lean) | [PDF OBM](https://www.obm.org.br/content/uploads/2025/10/provas_obm_2025_nivel_3.pdf) |

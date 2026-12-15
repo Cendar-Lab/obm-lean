@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "Se você utilizar este acervo de problemas formalizados em Lean 4, cite conforme abaixo."
+title: "OBM-Lean: Problemas de Olimpíadas e Vestibulares Brasileiros em Lean 4 + Mathlib"
+type: software
+authors:
+  - family-names: "da Silva Costa"
+    given-names: "Moisés"
+    orcid: "https://orcid.org/0009-0008-2002-5076"
+license: "MIT"
+version: "0.1.0"
+date-released: "2026-12-15"
+repository-code: "https://github.com/Cendar-Lab/obm-lean"
+abstract: >-
+  Acervo aberto de problemas de olimpíadas brasileiras de matemática e vestibulares militares
+  (OBM, Competição Elon Lages Lima e ITA) formalizados e verificados em Lean 4.36.0 + Mathlib,
+  com auditoria automática garantindo ausência de sorry, admit e axiomas extras além de
+  propext, Quot.sound e Classical.choice. A versão 0.1.0 contém 10 problemas verificados
+  (sendo OBM 2026 N1 P3 parcial, com cotas provadas). Código e provas sob licença MIT;
+  enunciados pertencem às respectivas provas oficiais.
+keywords:
+  - "lean 4"
+  - "mathlib"
+  - "formal verification"
+  - "math olympiad"
+  - "obm"
